@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation | Astro Sahasra Reference</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --docs-accent: #BD7A3E;
+            --docs-bg: #0A0C14;
+            --docs-glass: rgba(255, 255, 255, 0.03);
+            --docs-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--docs-bg);
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .docs-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 120px auto 60px;
+            padding: 0 2rem;
+        }
+
+        .docs-sidebar {
+            position: sticky;
+            top: 140px;
+            height: calc(100vh - 180px);
+            overflow-y: auto;
+            padding-right: 1rem;
+        }
+
+        .docs-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .docs-sidebar::-webkit-scrollbar-thumb {
+            background: var(--docs-accent);
+            border-radius: 10px;
+        }
+
+        .docs-nav-group {
+            margin-bottom: 2rem;
+        }
+
+        .docs-nav-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--docs-accent);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .docs-nav-link {
+            display: block;
+            padding: 0.6rem 0;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .docs-nav-link:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .docs-content {
+            background: var(--docs-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--docs-border);
+            border-radius: 24px;
+            padding: 4rem;
+        }
+
+        .docs-section {
+            margin-bottom: 5rem;
+            scroll-margin-top: 140px;
+        }
+
+        .docs-header {
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--docs-border);
+            padding-bottom: 2rem;
+        }
+
+        .docs-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--docs-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .docs-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(189, 122, 62, 0.15);
+            border: 1px solid var(--docs-accent);
+            color: var(--docs-accent);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem;
+            color: #fff;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--docs-accent);
+            font-size: 0.9em;
+        }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid var(--docs-border);
+            overflow-x: auto;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--docs-border);
+            padding: 1.5rem;
+            border-radius: 16px;
+            transition: var(--transition);
+        }
+
+        .tech-card:hover {
+            border-color: var(--docs-accent);
+            transform: translateY(-5px);
+        }
+
+        footer.docs-footer {
+            text-align: center;
+            padding: 4rem 0;
+            opacity: 0.5;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .docs-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .docs-sidebar {
+                display: none;
+            }
+
+            .docs-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cosmic-bg">
+        <div class="hero-overlay"></div>
+    </div>
+
+    <!-- Reusing Main Navbar Structure -->
+    <nav id="navbar" class="floating-nav">
+        <div class="nav-left">
+            <a href="index.html#home" class="logo">
+                <img src="logo-branding.png" alt="Astro Sahasra Logo" class="brand-logo">
+                <span>Astro <span class="accent">Sahasra</span></span>
+            </a>
+        </div>
+        <div class="nav-center">
+            <div class="nav-links-pill">
+                <a href="index.html#home" class="nav-pill-link">
+                    <span class="nav-label">Home</span>
+                </a>
+                <div class="dropdown">
+                    <a href="#blog" class="nav-pill-link dropdown-toggle" id="resourcesLink">
+                        <svg class="nav-icon" viewBox="0 0 24 24">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h6z"></path>
+                        </svg>
+                        <span class="nav-label">Resources</span>
+                        <span class="arrow-container"><small>▼</small></span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="blogs.html" class="dropdown-item">Blogs</a></li>
+                        <li><a href="reviews.html" class="dropdown-item">Client Reviews</a></li>
+                        <li><a href="docs.html" class="dropdown-item">Project Docs</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="booking.html" class="nav-cta-btn">
+                <span class="nav-label">Book Consultation</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="docs-layout">
+        <aside class="docs-sidebar">
+            <div class="docs-nav-group">
+                <div class="docs-nav-title">Introduction</div>
+                <a href="#vision" class="docs-nav-link">Project Vision</a>
+                <a href="#stack" class="docs-nav-link">Technical Stack</a>
+            </div>
+            <div class="docs-nav-group">
+                <div class="docs-nav-title">Core Architecture</div>
+                <a href="#frontend" class="docs-nav-link">Frontend Logic</a>
+                <a href="#styling" class="docs-nav-link">Styling System</a>
+                <a href="#animations" class="docs-nav-link">GSAP & Animations</a>
+            </div>
+            <div class="docs-nav-group">
+                <div class="docs-nav-title">Features</div>
+                <a href="#earth" class="docs-nav-link">3D Earth (Three.js)</a>
+                <a href="#timeline" class="docs-nav-link">Scroll Timeline</a>
+                <a href="#booking" class="docs-nav-link">Booking Flow</a>
+            </div>
+            <div class="docs-nav-group">
+                <div class="docs-nav-title">Technical Specs</div>
+                <a href="Astro_Sahasra_BRD.md" class="docs-nav-link">Astro Sahasra - BRD (MD)</a>
+                <a href="Astro Sahasra - BRD.docx" class="docs-nav-link">Astro Sahasra - BRD (Word)</a>
+                <a href="Astro Sahasra - Project Documentation.docx" class="docs-nav-link">Full Project Docs (Word)</a>
+            </div>
+            <div class="docs-nav-group">
+                <div class="docs-nav-title">Maintenance</div>
+                <a href="#integration" class="docs-nav-link">AI Access & Integration</a>
+                <a href="#deployment" class="docs-nav-link">Deployment</a>
+                <a href="#updates" class="docs-nav-link">Adding Content</a>
+            </div>
+        </aside>
+
+        <main class="docs-content">
+            <div class="docs-header">
+                <span class="docs-badge">v1.2.0 Stable</span>
+                <h1>Zero to One Reference</h1>
+                <p>The definitive guide to the Astro Sahasra digital infrastructure, architecture, and maintenance.</p>
+            </div>
+
+            <section id="integration" class="docs-section">
+                <h2>AI Collaboration & Workspace</h2>
+                <div class="docs-badge">Actionable Guide</div>
+                <p>To enable the AI to autonomously manage your project documents, research, and technical logs in
+                    Google Workspace, follow the integration patterns below.</p>
+
+                <h3>1. High-Frequency Access (MCP Integration)</h3>
+                <p>For the most seamless experience where the AI can create and modify docs on its own, use the
+                    <strong>Model Context Protocol (MCP)</strong>.
+                </p>
+                <div class="code-block">
+                    <pre><code>// Pattern: Local MCP Configuration
+- Install the 'google-drive' MCP server.
+- Connect via your local configuration file.
+- Grant OAuth 2.0 permissions to the specific project folder.</code></pre>
+                </div>
+                <p>Once set up, the AI will have dedicated tools like <code>google_drive.create_file()</code> and
+                    <code>google_docs.update_content()</code>.
+                </p>
+
+                <h3>2. Ad-hoc Access (Link Sharing)</h3>
+                <p>If you prefer manual control, share specific document links. Ensuring the document is set to
+                    <strong>"Anyone with the link"</strong> allows for instant analysis. Note: The document provided
+                    (<em>Anti</em>) was detected as empty; please add content to trigger analysis.
+                </p>
+
+                <h3>3. Security & API Keys</h3>
+                <p><strong>Never share raw API Secret Keys in the chat.</strong> Instead, provide the configuration
+                    paths or use local environment variables that the AI can reference through system-defined MCP
+                    servers.</p>
+            </section>
+
+            <section id="vision" class="docs-section">
+                <h2>Project Vision</h2>
+                <p>Astro Sahasra is more than a website; it is a <strong>digital cosmic bridge</strong> designed to
+                    provide clarity through Vedic wisdom. The project prioritizes elegance, spiritual depth, and
+                    high-performance interactivity.</p>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>Premium Aesthetic</h3>
+                        <p>Leveraging glassmorphism and cinematic motion to mirror the vastness of the universe.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h3>Global Access</h3>
+                        <p>Fully bilingual (English/Tamil) with a focus on intuitive user journeys.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stack" class="docs-section">
+                <h2>Technical Stack</h2>
+                <p>Built as a high-performance modern web application without the overhead of heavy frameworks, ensuring
+                    instant load times and pixel-perfect control.</p>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <strong>Logic</strong>
+                        <p>Vanilla Javascript (ES6+)</p>
+                    </div>
+                    <div class="tech-card">
+                        <strong>Styling</strong>
+                        <p>CSS3 with Variables & Flex/Grid</p>
+                    </div>
+                    <div class="tech-card">
+                        <strong>Animation</strong>
+                        <p>GSAP 3.12 + ScrollTrigger</p>
+                    </div>
+                    <div class="tech-card">
+                        <strong>Visuals</strong>
+                        <p>Three.js for 3D Earth Engine</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="styling" class="docs-section">
+                <h2>Styling System</h2>
+                <p>The project uses a centralized CSS variable system in <code>style.css</code> to maintain consistency
+                    across all pages.</p>
+                <div class="code-block">
+                    <pre><code>:root {
+  --midnight: #0A0C14;
+  --comet-glow: #BD7A3E;
+  --gold: #F8EEDC;
+  --glass-bg: rgba(10, 12, 20, 0.65);
+  --glass-border: rgba(189, 122, 62, 0.4);
+}</code></pre>
+                </div>
+                <h3>Glassmorphism</h3>
+                <p>Achieved through the <code>.glass-card</code> class, combining
+                    <code>backdrop-filter: blur(15px)</code> with semi-transparent borders for a premium layered effect.
+                </p>
+            </section>
+
+            <section id="#animations" class="docs-section">
+                <h2>GSAP & Animations</h2>
+                <p>Animations are managed via <code>main.js</code> using the GreenSock Animation Platform. Key
+                    interactions include scrolling reveals and entry transitions.</p>
+                <h3>Timeline Logic</h3>
+                <p>The "Uncertainties" section uses GSAP <code>ScrollTrigger</code> to pin the layout and slide through
+                    items sequentially. This is a "Zylex" pattern that holds the user's attention on specific insights.
+                </p>
+            </section>
+
+            <section id="earth" class="docs-section">
+                <h2>3D Earth Engine</h2>
+                <p>The hero section features a fully interactive 3D Earth rendered in real-time. It uses Three.js with
+                    texture maps for the planet surface, bump maps for terrain, and a separate transparency layer for
+                    clouds.</p>
+                <p>It responds to mouse movement by calculating the offset from the screen center and applying a
+                    smoothed rotation bias to the planet.</p>
+            </section>
+
+            <section id="updates" class="docs-section">
+                <h2>Adding Content</h2>
+                <h3>New Blog Posts</h3>
+                <p>1. Open <code>blogs.html</code>.<br>
+                    2. Copy an existing <code>.blog-post-card</code> structure.<br>
+                    3. Update images in the <code>/img/</code> folder.<br>
+                    4. Add the link to the home page's <code>.blog-grid</code>.</p>
+
+                <h3>New Services</h3>
+                <p>Add the service to the <code>services-wrapper</code> in <code>index.html</code>. Ensure the
+                    <code>reveal-item</code> class is present for the entry animation to trigger correctly.
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <footer class="docs-footer">
+        <p>&copy; 2026 Astro Sahasra Documentation | Generated by Antigravity</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

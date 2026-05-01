@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro Sahasra | Illuminating Life Through Vedic Wisdom</title>
+  <meta name="description"
+    content="Astro Sahasra is a dedicated Vedic astrology platform. Rooted in authentic Vedic wisdom to illuminate your life path.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/simple-line-icons.css">
+  <!-- Include Three.js for 3D Earth -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+
+  <style>
+    /* Section Layouts */
+    section {
+      min-height: auto;
+      padding: 5rem 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    #home {
+      min-height: 100vh !important;
+      padding-top: 0;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-content h1 {
+      font-size: 5rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.1;
+      font-family: var(--heading-font);
+      font-weight: 700;
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .hero-line-1 {
+      display: block;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .hero-line-2,
+    .hero-line-3 {
+      display: block;
+      background: linear-gradient(180deg,
+          #F5F5F5 0%,
+          #D6D6D6 40%,
+          #B0B0B0 70%,
+          #8C8C8C 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+      transition-delay: 250ms;
+    }
+
+    .animate-fade.is-visible .hero-line-1,
+    .animate-fade.is-visible .hero-line-2,
+    .animate-fade.is-visible .hero-line-3 {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      max-width: 850px;
+      color: var(--text-secondary);
+      margin: 0 auto 3.5rem;
+      font-style: normal;
+      line-height: 1.8;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      pointer-events: auto;
+      /* Ensure buttons are clickable */
+    }
+
+    /* Step Process Styling */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .step-card {
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .check-list {
+      list-style: none;
+      text-align: left;
+    }
+
+    .check-list li {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .check-list li::before {
+      content: '✕';
+      position: absolute;
+      left: 0;
+      color: var(--maroon);
+      font-weight: bold;
+    }
+
+    .success-list {
+      list-style: none;
+    }
+
+    .success-list li {
+      margin-bottom: 1rem;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .success-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      section {
+        padding: 6rem 5% 3rem;
+      }
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      margin-top: 2.5rem;
+    }
+
+    .service-card {
+      padding: 3rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      opacity: 0;
+      transform: scale(0.7) translateY(40px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .service-card.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .service-card:nth-child(1) {
+      transition-delay: 0.2s;
+    }
+
+    .service-card:nth-child(2) {
+      transition-delay: 0.4s;
+    }
+
+    .service-card:nth-child(3) {
+      transition-delay: 0.6s;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+      transition: var(--transition);
+    }
+
+    .service-card:hover img {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+
+    .service-card p {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    /* About Section */
+    .vision-mission {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+    }
+
+    .why-choose-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      list-style: none;
+    }
+
+    .why-choose-list li {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 1.5rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--gold);
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+
+      .vision-mission {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cosmic-bg">
+    <video autoplay loop muted playsinline preload="auto" class="hero-bg-video">
+      <source src="https://pixabay.com/videos/download/meteor-comet-planet-sun-space-236652_tiny.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="particle-layer"></div>
+    <div class="star-glow-effect"></div>
+  </div>
+
+  <nav id="navbar">
+    <div class="nav-left">
+      <a href="#home" class="logo">
+        <img src="logo-branding.png" alt="Astro Sahasra Logo" class="brand-logo">
+        <span>Astro <span class="accent">Sahasra</span></span>
+      </a>
+    </div>
+
+    <div class="nav-center">
+      <div class="nav-links-pill">
+        <a href="#home" class="nav-pill-link active">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span class="nav-label">Home</span>
+        </a>
+        <div class="dropdown">
+          <a href="#services" class="nav-pill-link dropdown-toggle" id="servicesLink">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            <span class="nav-label">Services</span>
+            <span class="arrow-container"><small>▼</small></span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="#horoscope" class="dropdown-item">General Horoscope</a></li>
+            <li><a href="#numerology" class="dropdown-item">Numerology</a></li>
+            <li><a href="#muhurtham" class="dropdown-item">Muhurtham</a></li>
+          </ul>
+        </div>
+        <div class="dropdown">
+          <a href="#blog" class="nav-pill-link dropdown-toggle" id="resourcesLink">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a4 4 0 0 0-4-4H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a4 4 0 0 1 4-4h6z"></path>
+            </svg>
+            <span class="nav-label">Resources</span>
+            <span class="arrow-container"><small>▼</small></span>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a href="blogs.html" class="dropdown-item">Blogs</a></li>
+            <li><a href="reviews.html" class="dropdown-item">Client Reviews</a></li>
+          </ul>
+        </div>
+        <a href="about.html" class="nav-pill-link" id="aboutLink">
+          <svg class="nav-icon" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span class="nav-label">About Us</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <a href="booking.html" class="nav-cta-btn">
+        <svg class="nav-icon" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span class="nav-label">Book Consultation</span>
+      </a>
+
+      <!-- Hamburger Language Menu -->
+      <div class="lang-menu-container">
+        <button class="hamburger-btn" id="langToggleBtn" aria-label="Change Language">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="lang-dropdown-panel" id="langDropdownPanel">
+          <div class="lang-heading">Change Language</div>
+          <div class="language-boxes">
+            <button onclick="changeLanguage('ta')" class="lang-box">தமிழ்</button>
+            <button onclick="changeLanguage('en')" class="lang-box active-lang">English</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="home" class="hero-slide">
+      <canvas id="earth-canvas"></canvas>
+      <div class="hero-content animate-fade">
+        <h1 class="hero-headline">
+          <span class="hero-line-1">Traditional Vedic Wisdom</span>
+          <span class="hero-line-2">To Help You Move Forward</span>
+          <span class="hero-line-3">With Confidence</span>
+        </h1>
+        <div class="cta-group">
+          <a href="booking.html" class="btn-primary">Book Your Consultation</a>
+          <a href="#services" class="btn-secondary">Explore Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2️⃣ Has a Problem -->
+    <section id="problem" class="reveal-section" style="min-height: auto; padding-top: 4rem;">
+      <div style="text-align: center;" class="animate-fade">
+        <h2 style="font-size: 3rem; color: var(--gold);">When You Feel Confused About What to Do Next</h2>
+      </div>
+      <div class="problem-grid">
+        <div class="glass-card reveal-item" style="padding: 2.5rem;">
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Unclear Situations</h3>
+          <p style="opacity: 0.8;">Career confusion, relationship doubts, financial concerns, and uncertainty about
+            auspicious timings.
+          </p>
+        </div>
+        <div class="glass-card reveal-item" style="padding: 2.5rem;">
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Self-Doubt</h3>
+          <p style="opacity: 0.8;">Anxiety, hesitation, and the fear of making the wrong decision.</p>
+        </div>
+        <div class="glass-card reveal-item" style="padding: 2.5rem;">
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Right Timing</h3>
+          <p style="opacity: 0.8;">Every individual deserves clarity before making life-shaping choices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3️⃣ Meets a Guide -->
+    <section id="guide" class="scroll-focus-section reveal-section"
+      style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 10%;">
+      <div class="glass-card focus-card"
+        style="padding: 5rem 4rem; text-align: center; max-width: 1000px; margin: 0 auto; overflow: hidden; position: relative; z-index: 10;">
+        <h2 class="trusted-heading">
+          Trusted Guidance. Clear Direction.
+        </h2>
+        <p class="section-description animate-float-up"
+          style="max-width: 850px; margin: 0 auto; transition-delay: 0.3s; opacity: 1;">
+          We don’t just interpret charts — we help you understand your path with clarity and confidence. Through
+          structured Vedic insight and counselling-based guidance, every consultation is focused on practical solutions
+          you can apply in real life.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4️⃣ Who Gives Them a Plan -->
+    <section id="plan" class="reveal-section" style="min-height: auto; padding: 6rem 10%;">
+      <div style="text-align: center;" class="animate-fade">
+        <h2 style="font-size: 3rem; color: var(--gold);">A Simple and Clear Way to Understand Your Path</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="glass-card step-card reveal-item">
+          <div class="card-icon">✦</div>
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Begin with Intention</h3>
+          <p style="opacity: 0.8;">Select your consultation and schedule your session.</p>
+        </div>
+        <div class="glass-card step-card reveal-item">
+          <div class="card-icon">✦</div>
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Receive Insightful Guidance</h3>
+          <p style="opacity: 0.8;">We carefully analyze your birth details and life patterns.</p>
+        </div>
+        <div class="glass-card step-card reveal-item">
+          <div class="card-icon">✦</div>
+          <h3 style="color: var(--gold); margin-bottom: 1rem;">Move Forward with Assurance</h3>
+          <p style="opacity: 0.8;">Make empowered decisions aligned with favorable timing and wisdom.</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 4rem;">
+        <h2 style="font-size: 2.8rem; color: var(--gold); margin-bottom: 2rem;">Take the First Step Toward Clarity
+        </h2>
+        <div class="cta-group">
+          <a href="booking.html" class="btn-primary">Book Your Consultation</a>
+          <a href="#services" class="btn-secondary">Explore Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="reveal-section services-section">
+      <div style="text-align: center; max-width: 850px; margin: 0 auto 4rem;">
+        <h2 style="font-size: 3rem; color: var(--gold); margin-bottom: 1.5rem;" class="animate-fade">Our Specialized
+          Services</h2>
+        <p id="services-intro-text" class="section-description" style="opacity: 0;">
+          You seek confidence in your choices, harmony in your relationships, and clarity about your future. Yet
+          uncertainty often clouds your next step. Through structured Vedic guidance, we help you approach life
+          decisions with clarity and steadiness.
+        </p>
+      </div>
+      <div class="services-wrapper">
+        <div id="horoscope" class="glass-card service-card reveal-item">
+          <div>
+            <img src="horoscope.jpg" alt="Horoscope">
+            <h3>General Horoscope</h3>
+            <p>Accurate predictions based on your birth chart to guide your career, relationships, finances, health, and
+              important life decisions with clarity and confidence.</p>
+          </div>
+
+          <a href="booking.html?service=horoscope" class="btn-primary">Book Your Consultation</a>
+        </div>
+        <div id="numerology" class="glass-card service-card reveal-item">
+          <div>
+            <img src="numerology.jpg" alt="Numerology">
+            <h3>Numerology</h3>
+            <p>Discover how numbers influence your personality, destiny, and major life events to make aligned and
+              powerful choices.</p>
+          </div>
+
+          <a href="booking.html?service=numerology" class="btn-primary">Book Your Consultation</a>
+        </div>
+        <div id="muhurtham" class="glass-card service-card reveal-item">
+          <div>
+            <img src="muhurtham.jpg" alt="Muhurtham">
+            <h3>Muhurtham</h3>
+            <p>Select the most auspicious date and time for weddings, business launches, and important life milestones
+              for lasting success.</p>
+          </div>
+
+          <a href="booking.html?service=muhurtham" class="btn-primary">Book Your Consultation</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="blog" class="reveal-section" style="padding: 6rem 10%;">
+      <div style="text-align: center; margin-bottom: 4rem;" class="animate-fade">
+        <h2 style="font-size: 3rem; color: var(--gold); margin-bottom: 1.5rem;">Explore Insights & Astrology Guidance
+        </h2>
+        <p class="section-description">Deepening knowledge, empowering decisions — one insight at a time.
+        </p>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Blog 1 -->
+        <div class="glass-card resource-card reveal-item" data-url="blogs.html" style="cursor: pointer;">
+          <div class="resource-card-content">
+            <span class="category-tag">Astrology</span>
+            <h3 class="resource-title">Planetary Cycles of 2026</h3>
+            <p class="resource-preview">A guide to the shifting energies and how they will impact your path this year.
+            </p>
+            <a href="blogs.html" class="read-more-link">Read More
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <!-- Blog 2 -->
+        <div class="glass-card resource-card reveal-item" data-url="blogs.html" style="cursor: pointer;">
+          <div class="resource-card-content">
+            <span class="category-tag">Numerology</span>
+            <h3 class="resource-title">The Secret of Master Numbers</h3>
+            <p class="resource-preview">Discover how 11, 22, and 33 influence your destiny and provide hidden
+              opportunities.</p>
+            <a href="blogs.html" class="read-more-link">Read More
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <!-- Blog 3 -->
+        <div class="glass-card resource-card reveal-item" data-url="blogs.html" style="cursor: pointer;">
+          <div class="resource-card-content">
+            <span class="category-tag">Lifestyle</span>
+            <h3 class="resource-title">Auspicious Muhurtham Tips</h3>
+            <p class="resource-preview">Why timing matters for your new business and how to align with cosmic favor.</p>
+            <a href="blogs.html" class="read-more-link">Read More
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: 5rem;" class="animate-fade">
+        <a href="blogs.html" class="see-all-blogs-cta">
+          See All Blogs
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6️⃣ Avoid Failure & 7️⃣ Ends in Success -->
+    <section id="outcomes" class="reveal-section" style="min-height: auto; padding-top: 4rem;">
+      <div class="vision-mission">
+        <div class="glass-card reveal-item" style="padding: 3rem;">
+          <h2
+            style="color: var(--star-glow); margin-bottom: 2rem; font-size: 1.8rem; font-family: var(--heading-font);">
+            When Uncertainty Takes Over</h2>
+          <p style="margin-bottom: 2rem; opacity: 0.9;">Without the right guidance:</p>
+          <ul class="check-list">
+            <li>You may second-guess important decisions.</li>
+            <li>The right opportunities can be overlooked.</li>
+            <li>Stress and confusion may increase.</li>
+          </ul>
+          <p class="highlight-line">
+            Clarity today prevents regret tomorrow.
+          </p>
+        </div>
+        <div class="glass-card reveal-item" style="padding: 3rem;">
+          <h2 style="color: var(--gold); margin-bottom: 2rem; font-size: 1.8rem; font-family: var(--heading-font);">
+            Step Into Clarity and Confidence
+          </h2>
+          <p style="margin-bottom: 2rem; opacity: 0.9;">With the right support:</p>
+          <ul class="success-list">
+            <li>Make decisions with calm assurance.</li>
+            <li>Choose the right timing for life events.</li>
+            <li>Move ahead with direction and purpose.</li>
+          </ul>
+          <p class="highlight-line">
+            Guided insight turns uncertainty into confidence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-section reveal-section" style="text-align: center; margin-top: 6rem;">
+      <h2 style="font-size: 2.8rem; color: var(--gold); margin-bottom: 2rem;">Take the First Step Toward Clarity
+      </h2>
+      <a href="booking.html" class="btn-primary">Book Your Consultation</a>
+    </div>
+    </section>
+
+    </section>
+  </main>
+
+  <div class="chat-widget">
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <h3>Astro Sahasra Concierge</h3>
+      </div>
+      <div class="chat-body">
+        <div class="chat-message">Namaste 🙏 How may we guide you today?</div>
+      </div>
+    </div>
+    <div class="chat-trigger" onclick="toggleChat()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <!-- Brand Section -->
+      <div class="footer-brand">
+        <h2 class="logo">Astro Sahasra</h2>
+        <p>
+          Illuminating Life Through Vedic Wisdom. Trusted by thousands for accurate
+          astrological guidance and spiritual counseling.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-column">
+        <h4>QUICK LINKS</h4>
+        <ul>
+          <li><a href="#horoscope">Horoscope Reading</a></li>
+          <li><a href="#numerology">Numerology</a></li>
+          <li><a href="#muhurtham">Muhurtham</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="booking.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact / Social Media -->
+      <div class="footer-column">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="mailto:astrosahasraconnect@gmail.com"><i class="fa-solid fa-envelope" style="margin-right: 8px;"></i>astrosahasraconnect@gmail.com</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        </ul>
+        <div class="footer-social">
+          <ul>
+            <li><a href="#"><i class="icon fab fa-facebook-f"></i></a></li>
+            <li><a href="https://wa.me/919876543210" target="_blank"><i class="icon fab fa-whatsapp"></i></a></li>
+            <li><a href="#"><i class="icon fab fa-instagram"></i></a></li>
+            <li><a href="#"><i class="icon fab fa-youtube"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <h5>RESOURCES</h5>
+      <p>&copy; 2026 Astro Sahasra | All Rights Reserved. <a href="blogs.html" style="color: inherit; text-decoration: none; margin-left: 20px;">Guided by Cosmic Intelligence</a></p>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+
+</html>

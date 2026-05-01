@@ -1,0 +1,467 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Personal Consultation | Astro Sahasra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+:root {
+    --midnight: #0a0b1e;
+    --royal-purple: #2d1b4d;
+    --gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --saffron: #ff9933;
+    --maroon: #800000;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'Inter', sans-serif;
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--midnight);
+    color: var(--text-primary);
+    font-family: var(--body-font);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 6rem 1.5rem;
+}
+
+/* Cosmic Background (Same as main site) */
+.cosmic-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, var(--royal-purple) 0%, var(--midnight) 70%);
+}
+
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.3;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    z-index: 10;
+}
+
+/* Booking Card (Glassmorphism - Styled as Service Cards) */
+.booking-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    padding: 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Accent Ribbon (Consistent with Main Site aesthetics) */
+.booking-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--maroon), var(--saffron), var(--gold));
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.booking-header h1 {
+    font-family: var(--heading-font);
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--gold) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.01em;
+}
+
+.booking-header p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto;
+    font-style: italic;
+}
+
+.form-section {
+    margin-bottom: 4rem;
+}
+
+.form-section-title {
+    font-family: var(--heading-font);
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.form-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    opacity: 0.3;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+.full-width {
+    grid-column: span 2;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+label {
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Glass Input Styling */
+input,
+select,
+textarea {
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #fff;
+    transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+select option {
+    background: var(--midnight);
+    color: #fff;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.confidentiality {
+    margin: 4rem 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 15px;
+    border: 1px dashed var(--glass-border);
+}
+
+.confidentiality svg {
+    color: var(--gold);
+    opacity: 0.7;
+}
+
+/* Button - Exactly as main site .btn-primary */
+.btn-confirm {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 1.25rem 2.5rem;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50px;
+    font-family: var(--body-font);
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-confirm::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: var(--gold);
+    transition: var(--transition);
+    opacity: 0;
+    z-index: -1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn-confirm:hover {
+    color: var(--midnight);
+    box-shadow: 0 0 25px var(--gold-glow);
+    transform: translateY(-3px);
+}
+
+.btn-confirm:hover::after {
+    width: 300%;
+    height: 300%;
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 3rem 1rem;
+    }
+
+    .booking-card {
+        padding: 3rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+    }
+
+    .full-width {
+        grid-column: span 1;
+    }
+
+    .booking-header h1 {
+        font-size: 2.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+    <div class="cosmic-bg">
+        <div class="stars"></div>
+    </div>
+    <div class="container">
+        <div class="booking-card">
+            <div class="booking-header">
+                <h1>Book Your Personal Consultation</h1>
+                <p>Provide accurate birth details to receive precise and personalized astrological guidance.</p>
+            </div>
+
+            <form id="bookingForm" action="http://subhatithi.com/mulugu-astrology-book-service/" method="GET">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <div class="form-section-title">Personal Information</div>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="fullName">Full Name (Required)</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name"
+                                required>
+                        </div>
+                        <div class="input-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="dob">Date of Birth (Required)</label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="tob">Exact Time of Birth (Required â€“ HH:MM format)</label>
+                            <input type="time" id="tob" name="tob" required>
+                        </div>
+                        <div class="input-group full-width">
+                            <label for="pob">Place of Birth (City, State, Country)</label>
+                            <input type="text" id="pob" name="pob" placeholder="City, State, Country" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Section -->
+                <div class="form-section">
+                    <div class="form-section-title">Contact Information</div>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="phone">Phone Number (WhatsApp preferred)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="consultationMode">Preferred Consultation Mode</label>
+                            <select id="consultationMode" name="consultationMode">
+                                <option value="phone">Phone Call</option>
+                                <option value="video">Video Call</option>
+                                <option value="in-person">In-Person</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="serviceType">Service Type</label>
+                            <select id="serviceType" name="service">
+                                <option value="horoscope">General Horoscope</option>
+                                <option value="numerology">Numerology</option>
+                                <option value="muhurtham">Muhurtham</option>
+                                <option value="counselling">Personal Counselling</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consultation Details Section -->
+                <div class="form-section">
+                    <div class="form-section-title">Consultation Purpose</div>
+                    <div class="input-group full-width">
+                        <textarea id="purpose" name="purpose"
+                            placeholder="Example: Career confusion, marriage delay, business growth, relationship concerns, financial guidance."></textarea>
+                    </div>
+                </div>
+
+                <!-- Additional Options Section -->
+                <div class="form-section">
+                    <div class="form-section-title">Additional Options</div>
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="birthChart">Upload Birth Chart (Optional)</label>
+                            <input type="file" id="birthChart" name="birthChart" accept=".jpg,.png,.pdf">
+                        </div>
+                        <div class="input-group">
+                            <label for="preferredDate">Preferred Consultation Date</label>
+                            <input type="date" id="preferredDate" name="preferredDate">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="confidentiality">
+                    <svg style="width:20px;height:20px;" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12,17A2,2 0 0,0 14,15C14,13.89 13.11,13 12,13A2,2 0 0,0 10,15C10,16.11 10.89,17 12,17M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10C4,8.89 4.9,8 6,8H7V7A5,5 0 0,1 12,2A5,5 0 0,1 17,7V8H18M12,4A3,3 0 0,0 9,7V8H15V7A3,3 0 0,0 12,4Z" />
+                    </svg>
+                    Your personal information is kept strictly confidential and used only for astrological consultation
+                    purposes.
+                </div>
+
+                <button type="submit" class="btn-confirm">Confirm & Proceed</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+/**
+ * Astro Sahasra - Booking Flow Logic
+ * Handles automatic service selection and form initialization
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Get Service from URL Parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const selectedService = urlParams.get('service');
+
+    if (selectedService) {
+        const serviceDropdown = document.getElementById('serviceType');
+
+        // Map common services if necessary (e.g., 'horoscope' from index.html)
+        const validServices = ['horoscope', 'numerology', 'muhurtham', 'counselling'];
+
+        if (validServices.includes(selectedService.toLowerCase())) {
+            serviceDropdown.value = selectedService.toLowerCase();
+
+            // Visual feedback: briefly highlight the auto-selected field
+            serviceDropdown.style.borderColor = '#ff9933';
+            serviceDropdown.style.boxShadow = '0 0 10px rgba(255, 153, 51, 0.4)';
+            setTimeout(() => {
+                serviceDropdown.style.borderColor = '';
+                serviceDropdown.style.boxShadow = '';
+            }, 2000);
+        }
+    }
+
+    // 2. Set min date for preferred consultation to today
+    const dateInput = document.getElementById('preferredDate');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+
+    // 3. Smooth Form Entry Animation
+    const form = document.querySelector('.booking-card');
+    form.style.opacity = '0';
+    form.style.transform = 'translateY(30px)';
+
+    setTimeout(() => {
+        form.style.transition = 'all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        form.style.opacity = '1';
+        form.style.transform = 'translateY(0)';
+    }, 100);
+
+    console.log("Astro Sahasra Booking Logic: Guided by Cosmic Intelligence initialized.");
+});
+
+</script>
+</body>
+
+</html>

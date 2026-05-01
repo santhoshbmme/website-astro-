@@ -1,0 +1,41 @@
+/* Simple Line Icons - Local Wrapper pointing to CDN Fonts */
+@font-face {
+    font-family: 'simple-line-icons';
+    src: url('https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/fonts/Simple-Line-Icons.eot?v=2.4.0');
+    src: url('https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/fonts/Simple-Line-Icons.eot?v=2.4.0#iefix') format('embedded-opentype'),
+        url('https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/fonts/Simple-Line-Icons.woff2?v=2.4.0') format('woff2'),
+        url('https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/fonts/Simple-Line-Icons.ttf?v=2.4.0') format('truetype'),
+        url('https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/fonts/Simple-Line-Icons.woff?v=2.4.0') format('woff'),
+        url('https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/fonts/Simple-Line-Icons.svg?v=2.4.0#simple-line-icons') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+[class^="icon-"],
+[class*=" icon-"] {
+    font-family: 'simple-line-icons';
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-shield:before {
+    content: "\e00e";
+}
+
+.icon-compass:before {
+    content: "\e045";
+}
+
+.icon-target:before {
+    content: "\e092";
+}
+
+.icon-star:before {
+    content: "\e07b";
+}
